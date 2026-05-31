@@ -1,0 +1,77 @@
+.drafts-container {
+  padding: 20rpx;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 10rpx;
+}
+
+.draft-count {
+  font-size: 26rpx;
+  color: #666;
+}
+
+.clear-btn {
+  font-size: 26rpx;
+  color: #ff6b6b;
+}
+
+.draft-item {
+  display: flex;
+  align-items: center;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.draft-content {
+  flex: 1;
+}
+
+.draft-title {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 12rpx;
+}
+
+.draft-preview {
+  font-size: 26rpx;
+  color: #666;
+  line-height: 1.5;
+  margin-bottom: 12rpx;
+}
+
+.draft-time {
+  font-size: 22rpx;
+  color: #999;
+}
+
+.delete-btn {
+  padding: 16rpx 24rpx;
+  color: #ff6b6b;
+  font-size: 26rpx;
+  background: #ffe9e9;
+  border-radius: 24rpx;
+  margin-left: 20rpx;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100rpx 0;
+}
+
+.empty-icon {
+  font-size: 100rpx;
+  margin-bottom: 30rpx;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #999;
+}

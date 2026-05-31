@@ -1,0 +1,92 @@
+<view class="match-detail-container" wx:if="{{match}}">
+  <view class="status-header {{match.status}}">
+    <view class="status-icon">
+      <text wx:if="{{match.status === 'pending'}}">⏳</text>
+      <text wx:if="{{match.status === 'matched'}}">✅</text>
+      <text wx:if="{{match.status === 'completed'}}">🎉</text>
+      <text wx:if="{{match.status === 'missed'}}">⚠️</text>
+    </view>
+    <view class="status-text">
+      <text wx:if="{{match.status === 'pending'}}">待支付</text>
+      <text wx:if="{{match.status === 'matched'}}">已撮合成功</text>
+      <text wx:if="{{match.status === 'completed'}}">活动已完成</text>
+      <text wx:if="{{match.status === 'missed'}}">对方已爽约</text>
+    </view>
+  </view>
+
+  <view class="post-info card">
+    <view class="post-title">{{match.post.title}}</view>
+    <view class="post-content ellipsis-2">{{match.post.content}}</view>
+  </view>
+
+  <view class="users-info card">
+    <view class="user-item">
+      <image class="avatar" src="{{match.publisher.avatar || '/images/default-avatar.png'}}" mode="aspectFill"></image>
+      <view class="user-detail">
+        <view class="user-name">
+          {{match.publisher.nickname}}
+          <text class="role-tag" wx:if="{{isPublisher}}">（我是发布者）</text>
+          <text class="role-tag" wx:else>（发布者）</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="vs-divider">
+      <text>🤝</text>
+    </view>
+
+    <view class="user-item">
+      <image class="avatar" src="{{match.partner.avatar || '/images/default-avatar.png'}}" mode="aspectFill"></image>
+      <view class="user-detail">
+        <view class="user-name">
+          {{match.partner.nickname}}
+          <text class="role-tag" wx:if="{{!isPublisher}}">（我是赴约者）</text>
+          <text class="role-tag" wx:else>（赴约者）</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="meet-info card">
+    <view class="info-title">约定信息</view>
+    <view class="info-row" wx:if="{{match.meet_time}}">
+      <text class="info-icon">⏰</text>
+      <text class="info-label">时间：</text>
+      <text class="info-value">{{match.meet_time}}</text>
+    </view>
+    <view class="info-row" wx:if="{{match.meet_location}}">
+      <text class="info-icon">📍</text>
+      <text class="info-label">地点：</text>
+      <text class="info-value">{{match.meet_location}}</text>
+    </view>
+    <view class="info-row" wx:if="{{match.note}}">
+      <text class="info-icon">📝</text>
+      <text class="info-label">备注：</text>
+      <text class="info-value">{{match.note}}</text>
+    </view>
+  </view>
+
+  <view class="contact-info card" wx:if="{{match.status === 'matched'}}">
+    <view class="info-title">联系方式</view>
+    <view class="contact-row">
+      <text class="contact-label">微信：</text>
+      <text class="contact-value" wx:if="{{isPublisher}}">{{match.partner.wechat || '未设置'}}</text>
+      <text class="contact-value" wx:else>{{match.publisher.wechat || '未设置'}}</text>
+      <view class="contact-btn" bindtap="copyWechat">复制</view>
+    </view>
+    <view class="contact-row">
+      <text class="contact-label">电话：</text>
+      <text class="contact-value" wx:if="{{isPublisher}}">{{match.partner.phone || '未设置'}}</text>
+      <text class="contact-value" wx:else>{{match.publisher.phone || '未设置'}}</text>
+      <view class="contact-btn-group">
+        <view class="contact-btn" bindtap="copyPhone">复制</view>
+        <view class="contact-btn call" bindtap="callPhone">拨打</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="action-buttons" wx:if="{{match.status === 'matched' && isPublisher}}">
+    <button class="action-btn complete-btn" bindtap="completeMatch">活动完成</button>
+    <button class="action-btn missed-btn" bindtap="markMissed">标记爽约</button>
+  </view>
+</view>

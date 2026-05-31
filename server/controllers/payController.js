@@ -168,7 +168,7 @@ exports.payNotify = async (req, res) => {
           const outTradeNo = xmlResult.out_trade_no[0];
           const transactionId = xmlResult.transaction_id[0];
 
-          const order = await Order.findOne({ where: { order_no: outTradeNo });
+          const order = await Order.findOne({ where: { order_no: outTradeNo } });
 
           if (order && order.pay_status === 'pending') {
             order.pay_status = 'paid';

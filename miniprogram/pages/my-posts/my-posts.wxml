@@ -1,0 +1,44 @@
+<view class="my-posts-container">
+  <view class="status-tabs">
+    <view class="tab-item {{currentStatus === item.key ? 'active' : ''}}" 
+          wx:for="{{statusOptions}}" 
+          wx:key="key"
+          data-status="{{item.key}}"
+          bindtap="switchStatus">
+      {{item.label}}
+    </view>
+  </view>
+
+  <view class="post-list">
+    <view class="post-item card" wx:for="{{postList}}" wx:key="id">
+      <view class="post-header" bindtap="goToDetail" data-id="{{item.id}}">
+        <view class="post-title ellipsis-1">{{item.title}}</view>
+        <view class="post-status {{item.status}}">{{item.statusText}}</view>
+      </view>
+      
+      <view class="post-content ellipsis-2" bindtap="goToDetail" data-id="{{item.id}}">
+        {{item.content}}
+      </view>
+
+      <view class="post-meta" bindtap="goToDetail" data-id="{{item.id}}">
+        <text class="meta-item">{{item.created_at}}</text>
+        <text class="meta-item">👁️ {{item.view_count}}</text>
+        <text class="meta-item">❤️ {{item.like_count}}</text>
+        <text class="meta-item">👥 {{item.joined_count}}/{{item.people_count}}</text>
+      </view>
+
+      <view class="post-actions">
+        <view class="action-btn edit-btn" bindtap="editPost" data-id="{{item.id}}">编辑</view>
+        <view class="action-btn delete-btn" bindtap="deletePost" data-id="{{item.id}}">删除</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:if="{{!loading && postList.length === 0}}">
+    <text class="empty-icon">📝</text>
+    <text class="empty-text">暂无帖子</text>
+  </view>
+
+  <view class="loading-more" wx:if="{{loading}}">加载中...</view>
+  <view class="no-more" wx:if="{{noMore && postList.length > 0}}">没有更多了</view>
+</view>

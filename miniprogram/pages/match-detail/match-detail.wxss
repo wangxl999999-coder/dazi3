@@ -1,0 +1,207 @@
+.match-detail-container {
+  padding: 20rpx;
+  padding-bottom: 140rpx;
+}
+
+.status-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60rpx 40rpx;
+  border-radius: 16rpx;
+  margin-bottom: 20rpx;
+}
+
+.status-header.pending {
+  background: linear-gradient(135deg, #ffb74d 0%, #ffcc80 100%);
+}
+
+.status-header.matched {
+  background: linear-gradient(135deg, #66bb6a 0%, #81c784 100%);
+}
+
+.status-header.completed {
+  background: linear-gradient(135deg, #42a5f5 0%, #64b5f6 100%);
+}
+
+.status-header.missed {
+  background: linear-gradient(135deg, #ef5350 0%, #e57373 100%);
+}
+
+.status-icon {
+  font-size: 80rpx;
+  margin-bottom: 20rpx;
+}
+
+.status-text {
+  font-size: 36rpx;
+  font-weight: 500;
+  color: #fff;
+}
+
+.post-info {
+  margin-bottom: 20rpx;
+}
+
+.post-title {
+  font-size: 32rpx;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 12rpx;
+}
+
+.post-content {
+  font-size: 28rpx;
+  color: #666;
+  line-height: 1.6;
+}
+
+.users-info {
+  margin-bottom: 20rpx;
+  padding: 30rpx 24rpx;
+}
+
+.user-item {
+  display: flex;
+  align-items: center;
+}
+
+.user-item .avatar {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  margin-right: 20rpx;
+}
+
+.user-name {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: #333;
+}
+
+.role-tag {
+  font-size: 24rpx;
+  color: #ff6b6b;
+  margin-left: 10rpx;
+}
+
+.vs-divider {
+  display: flex;
+  justify-content: center;
+  padding: 20rpx 0;
+  font-size: 40rpx;
+}
+
+.meet-info {
+  margin-bottom: 20rpx;
+}
+
+.info-title {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.info-row {
+  display: flex;
+  align-items: flex-start;
+  margin: 16rpx 0;
+}
+
+.info-icon {
+  width: 40rpx;
+  font-size: 28rpx;
+  margin-right: 12rpx;
+}
+
+.info-label {
+  font-size: 28rpx;
+  color: #666;
+  width: 100rpx;
+}
+
+.info-value {
+  flex: 1;
+  font-size: 28rpx;
+  color: #333;
+}
+
+.contact-info {
+  margin-bottom: 20rpx;
+}
+
+.contact-row {
+  display: flex;
+  align-items: center;
+  margin: 16rpx 0;
+  padding: 20rpx;
+  background: #fafafa;
+  border-radius: 12rpx;
+}
+
+.contact-label {
+  font-size: 28rpx;
+  color: #666;
+  width: 100rpx;
+}
+
+.contact-value {
+  flex: 1;
+  font-size: 28rpx;
+  color: #333;
+}
+
+.contact-btn-group {
+  display: flex;
+  gap: 10rpx;
+}
+
+.contact-btn {
+  padding: 10rpx 24rpx;
+  background: #ff6b6b;
+  color: #fff;
+  font-size: 24rpx;
+  border-radius: 24rpx;
+}
+
+.contact-btn.call {
+  background: #66bb6a;
+}
+
+.action-buttons {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  gap: 20rpx;
+  padding: 20rpx;
+  background: #fff;
+  border-top: 1rpx solid #f0f0f0;
+  box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.05);
+}
+
+.action-btn {
+  flex: 1;
+  height: 88rpx;
+  line-height: 88rpx;
+  font-size: 30rpx;
+  border-radius: 44rpx;
+  border: none;
+  padding: 0;
+}
+
+.action-btn::after {
+  border: none;
+}
+
+.complete-btn {
+  background: linear-gradient(135deg, #66bb6a 0%, #81c784 100%);
+  color: #fff;
+}
+
+.missed-btn {
+  background: linear-gradient(135deg, #ef5350 0%, #e57373 100%);
+  color: #fff;
+}
