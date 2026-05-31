@@ -63,8 +63,9 @@ Page({
           url: '/pages/index/index'
         });
       }, 1000);
-    }).catch(() => {
+    }).catch(err => {
       wx.hideLoading();
+      console.error('登录失败:', err);
     });
   }
 });

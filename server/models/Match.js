@@ -20,30 +20,24 @@ const Match = sequelize.define('Match', {
   },
   publisher_id: {
     type: DataTypes.INTEGER,
-    allowNull: false,
-    comment: '发布者ID'
+    allowNull: false
   },
   partner_id: {
     type: DataTypes.INTEGER,
-    allowNull: false,
-    comment: '赴约者ID'
+    allowNull: false
   },
   meet_time: {
-    type: DataTypes.DATE,
-    comment: '约定时间'
+    type: DataTypes.DATE
   },
   meet_location: {
-    type: DataTypes.STRING(200),
-    comment: '约定地点'
+    type: DataTypes.STRING(200)
   },
   note: {
-    type: DataTypes.TEXT,
-    comment: '备注事项'
+    type: DataTypes.TEXT
   },
   status: {
-    type: DataTypes.ENUM('pending', 'matched', 'completed', 'missed'),
-    defaultValue: 'pending',
-    comment: '待支付、已撮合、已完成、爽约'
+    type: DataTypes.STRING(20),
+    defaultValue: 'pending'
   },
   publisher_paid: {
     type: DataTypes.BOOLEAN,

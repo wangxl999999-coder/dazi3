@@ -10,17 +10,14 @@ const Message = sequelize.define('Message', {
   },
   user_id: {
     type: DataTypes.INTEGER,
-    allowNull: false,
-    comment: '接收用户ID'
+    allowNull: false
   },
   from_user_id: {
     type: DataTypes.INTEGER,
-    allowNull: true,
-    comment: '发送用户ID'
+    allowNull: true
   },
   type: {
-    type: DataTypes.ENUM('reply', 'match', 'system', 'missed'),
-    comment: '回复、撮合、系统、爽约'
+    type: DataTypes.STRING(20)
   },
   title: {
     type: DataTypes.STRING(100),
@@ -31,8 +28,7 @@ const Message = sequelize.define('Message', {
     allowNull: false
   },
   related_id: {
-    type: DataTypes.INTEGER,
-    comment: '关联ID（帖子ID、撮合ID等）'
+    type: DataTypes.INTEGER
   },
   is_read: {
     type: DataTypes.BOOLEAN,
@@ -40,8 +36,7 @@ const Message = sequelize.define('Message', {
   },
   is_notified: {
     type: DataTypes.BOOLEAN,
-    defaultValue: false,
-    comment: '是否已推送微信订阅消息'
+    defaultValue: false
   }
 }, {
   tableName: 'messages',

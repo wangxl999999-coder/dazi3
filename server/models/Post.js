@@ -14,8 +14,7 @@ const Post = sequelize.define('Post', {
   },
   category: {
     type: DataTypes.STRING(30),
-    defaultValue: '综合',
-    comment: '分类：综合、演出、沙龙、吃鸡、健身、台球等'
+    defaultValue: '综合'
   },
   title: {
     type: DataTypes.STRING(100),
@@ -26,48 +25,41 @@ const Post = sequelize.define('Post', {
     allowNull: false
   },
   images: {
-    type: DataTypes.TEXT,
-    comment: '图片URL列表，JSON格式'
+    type: DataTypes.TEXT
   },
   location: {
     type: DataTypes.STRING(200),
     allowNull: true
   },
   latitude: {
-    type: DataTypes.DECIMAL(10, 7),
+    type: DataTypes.FLOAT,
     allowNull: true
   },
   longitude: {
-    type: DataTypes.DECIMAL(10, 7),
+    type: DataTypes.FLOAT,
     allowNull: true
   },
   area: {
-    type: DataTypes.STRING(50),
-    comment: '区域'
+    type: DataTypes.STRING(50)
   },
   city: {
-    type: DataTypes.STRING(50),
-    comment: '城市'
+    type: DataTypes.STRING(50)
   },
   start_time: {
     type: DataTypes.DATE,
-    allowNull: true,
-    comment: '活动开始时间'
+    allowNull: true
   },
   people_count: {
     type: DataTypes.INTEGER,
-    defaultValue: 1,
-    comment: '需要人数'
+    defaultValue: 1
   },
   joined_count: {
     type: DataTypes.INTEGER,
-    defaultValue: 0,
-    comment: '已加入人数'
+    defaultValue: 0
   },
   status: {
-    type: DataTypes.ENUM('draft', 'pending', 'active', 'matched', 'completed', 'cancelled'),
-    defaultValue: 'draft',
-    comment: '草稿、待支付、进行中、已撮合、已完成、已取消'
+    type: DataTypes.STRING(20),
+    defaultValue: 'draft'
   },
   view_count: {
     type: DataTypes.INTEGER,

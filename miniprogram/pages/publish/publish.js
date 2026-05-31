@@ -265,6 +265,10 @@ Page({
       }
     }).then(res => {
       const payData = res.data;
+      if (payData.devMode) {
+        this.simulatePay(payData.orderId);
+        return;
+      }
       wx.requestPayment({
         timeStamp: payData.timeStamp,
         nonceStr: payData.nonceStr,
@@ -284,6 +288,21 @@ Page({
           app.showToast('支付取消');
         }
       });
+    }).catch(() => {});
+  },
+
+  simulatePay(orderId) {
+    app.request({
+      url: `/pay/simulate-pay/${orderId}`,
+      method: 'POST'
+    }).then(() => {
+      app.showToast('发布成功', 'success');
+      this.removeDraft();
+      setTimeout(() => {
+        wx.switchTab({
+          url: '/pages/index/index'
+        });
+      }, 1500);
     }).catch(() => {});
   },
 

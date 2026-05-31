@@ -23,13 +23,11 @@ const Reply = sequelize.define('Reply', {
   },
   is_accepted: {
     type: DataTypes.BOOLEAN,
-    defaultValue: false,
-    comment: '是否被接受'
+    defaultValue: false
   },
   is_missed: {
     type: DataTypes.BOOLEAN,
-    defaultValue: false,
-    comment: '是否爽约'
+    defaultValue: false
   }
 }, {
   tableName: 'replies',

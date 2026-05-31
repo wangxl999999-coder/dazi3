@@ -25,8 +25,8 @@ const User = sequelize.define('User', {
     allowNull: true
   },
   gender: {
-    type: DataTypes.TINYINT,
-    comment: '0未知 1男 2女'
+    type: DataTypes.INTEGER,
+    defaultValue: 0
   },
   phone: {
     type: DataTypes.STRING(20),
@@ -41,31 +41,28 @@ const User = sequelize.define('User', {
     allowNull: true
   },
   latitude: {
-    type: DataTypes.DECIMAL(10, 7),
+    type: DataTypes.FLOAT,
     allowNull: true
   },
   longitude: {
-    type: DataTypes.DECIMAL(10, 7),
+    type: DataTypes.FLOAT,
     allowNull: true
   },
   is_ban: {
     type: DataTypes.BOOLEAN,
-    defaultValue: false,
-    comment: '是否被禁言'
+    defaultValue: false
   },
   ban_end_time: {
     type: DataTypes.DATE,
-    allowNull: true,
-    comment: '禁言结束时间'
+    allowNull: true
   },
   balance: {
-    type: DataTypes.DECIMAL(10, 2),
+    type: DataTypes.FLOAT,
     defaultValue: 0
   },
   subscribe_tmpl_ids: {
     type: DataTypes.TEXT,
-    allowNull: true,
-    comment: '订阅消息模板ID列表JSON'
+    allowNull: true
   }
 }, {
   tableName: 'users',

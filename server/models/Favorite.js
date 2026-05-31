@@ -24,6 +24,7 @@ const Favorite = sequelize.define('Favorite', {
   updatedAt: 'updated_at'
 });
 
+Favorite.belongsTo(User, { foreignKey: 'user_id', as: 'user' });
 Favorite.belongsTo(Post, { foreignKey: 'post_id', as: 'post' });
 
 module.exports = Favorite;

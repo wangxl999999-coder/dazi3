@@ -18,27 +18,24 @@ const Order = sequelize.define('Order', {
     allowNull: false
   },
   type: {
-    type: DataTypes.ENUM('post', 'match'),
-    comment: '发布帖子、撮合费用'
+    type: DataTypes.STRING(20)
   },
   related_id: {
-    type: DataTypes.INTEGER,
-    comment: '关联ID'
+    type: DataTypes.INTEGER
   },
   amount: {
-    type: DataTypes.DECIMAL(10, 2),
+    type: DataTypes.FLOAT,
     allowNull: false
   },
   pay_status: {
-    type: DataTypes.ENUM('pending', 'paid', 'refunded', 'failed'),
+    type: DataTypes.STRING(20),
     defaultValue: 'pending'
   },
   pay_time: {
     type: DataTypes.DATE
   },
   transaction_id: {
-    type: DataTypes.STRING(100),
-    comment: '微信支付订单号'
+    type: DataTypes.STRING(100)
   },
   prepay_id: {
     type: DataTypes.STRING(100)

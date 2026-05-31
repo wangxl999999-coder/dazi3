@@ -32,7 +32,7 @@ exports.getPostList = async (req, res) => {
     }
 
     if (keyword) {
-      where.title = { [Op.like]: `%${keyword}%` };
+      where.title = { [Op.substring]: keyword };
     }
 
     let order = [['created_at', 'DESC']];

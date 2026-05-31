@@ -75,6 +75,18 @@ exports.createUnifiedOrder = async (req, res) => {
       pay_status: 'pending'
     });
 
+    if (config.IS_DEV) {
+      res.json({
+        code: 200,
+        data: {
+          orderId: order.id,
+          orderNo: order.order_no,
+          devMode: true
+        }
+      });
+      return;
+    }
+
     const params = {
       appid: config.WECHAT.APPID,
       mch_id: config.WECHAT.MCH_ID,
@@ -149,6 +161,56 @@ exports.createUnifiedOrder = async (req, res) => {
   }
 };
 
+async function processPaymentSuccess(order, transactionId) {
+  order.pay_status = 'paid';
+  order.pay_time = new Date();
+  order.transaction_id = transactionId;
+  await order.save();
+
+  if (order.type === 'post') {
+    const post = await Post.findByPk(order.related_id);
+    if (post) {
+      post.status = 'active';
+      await post.save();
+    }
+  } else if (order.type === 'match') {
+    const match = await Match.findByPk(order.related_id);
+    if (match) {
+      if (match.publisher_id === order.user_id) {
+        match.publisher_paid = true;
+        match.status = 'matched';
+        await match.save();
+        
+        const post = await Post.findByPk(match.post_id);
+        if (post) {
+          post.status = 'matched';
+          post.joined_count++;
+          await post.save();
+        }
+
+        const publisher = await User.findByPk(match.publisher_id);
+        const partner = await User.findByPk(match.partner_id);
+
+        await Message.create({
+          user_id: match.publisher_id,
+          type: 'match',
+          title: '撮合成功',
+          content: `撮合成功！对方微信：${partner?.wechat || '未设置'}，电话：${partner?.phone || '未设置'}`,
+          related_id: match.id
+        });
+
+        await Message.create({
+          user_id: match.partner_id,
+          type: 'match',
+          title: '撮合成功',
+          content: `撮合成功！对方微信：${publisher?.wechat || '未设置'}，电话：${publisher?.phone || '未设置'}`,
+          related_id: match.id
+        });
+      }
+    }
+  }
+}
+
 exports.payNotify = async (req, res) => {
   let xml = '';
   req.on('data', chunk => {
@@ -171,65 +233,44 @@ exports.payNotify = async (req, res) => {
           const order = await Order.findOne({ where: { order_no: outTradeNo } });
 
           if (order && order.pay_status === 'pending') {
-            order.pay_status = 'paid';
-            order.pay_time = new Date();
-            order.transaction_id = transactionId;
-            await order.save();
-
-            if (order.type === 'post') {
-              const post = await Post.findByPk(order.related_id);
-              if (post) {
-                post.status = 'active';
-                await post.save();
-              }
-            } else if (order.type === 'match') {
-                const match = await Match.findByPk(order.related_id);
-                if (match) {
-                  if (match.publisher_id === order.user_id) {
-                    match.publisher_paid = true;
-                    match.status = 'matched';
-                    await match.save();
-                    
-                    const post = await Post.findByPk(match.post_id);
-                    if (post) {
-                      post.status = 'matched';
-                      post.joined_count++;
-                      await post.save();
-                    }
-
-                    const publisher = await User.findByPk(match.publisher_id);
-                    const partner = await User.findByPk(match.partner_id);
-
-                    await Message.create({
-                      user_id: match.publisher_id,
-                      type: 'match',
-                      title: '撮合成功',
-                      content: `撮合成功！对方微信：${partner?.wechat || '未设置'}，电话：${partner?.phone || '未设置'}`,
-                      related_id: match.id
-                    });
-
-                    await Message.create({
-                      user_id: match.partner_id,
-                      type: 'match',
-                      title: '撮合成功',
-                      content: `撮合成功！对方微信：${publisher?.wechat || '未设置'}，电话：${publisher?.phone || '未设置'}`,
-                      related_id: match.id
-                    });
-                  }
-                }
-              }
-
-              res.send('<xml><return_code><![CDATA[SUCCESS]]></return_code></xml>');
-            }
+            await processPaymentSuccess(order, transactionId);
+            res.send('<xml><return_code><![CDATA[SUCCESS]]></return_code></xml>');
           } else {
             res.send('<xml><return_code><![CDATA[FAIL]]></return_code></xml>');
           }
+        } else {
+          res.send('<xml><return_code><![CDATA[FAIL]]></return_code></xml>');
+        }
       });
     } catch (error) {
       console.error('支付回调错误:', error);
       res.send('<xml><return_code><![CDATA[FAIL]]></return_code></xml>');
     }
   });
+};
+
+exports.simulatePaySuccess = async (req, res) => {
+  try {
+    const userId = req.user.id;
+    const { orderId } = req.params;
+
+    const order = await Order.findOne({ where: { id: orderId, user_id: userId, pay_status: 'pending' } });
+
+    if (!order) {
+      return res.status(404).json({ code: 404, message: '订单不存在或已支付' });
+    }
+
+    await processPaymentSuccess(order, `simulated_${Date.now()}`);
+
+    res.json({
+      code: 200,
+      message: '模拟支付成功',
+      data: { orderId: order.id, orderNo: order.order_no }
+    });
+  } catch (error) {
+    console.error('模拟支付错误:', error);
+    res.status(500).json({ code: 500, message: '服务器错误' });
+  }
 };
 
 exports.getMatchDetail = async (req, res) => {
@@ -253,16 +294,22 @@ exports.getMatchDetail = async (req, res) => {
       return res.status(403).json({ code: 403, message: '无权限查看' });
     }
 
-    if (match.status !== 'matched') {
-      match.publisher.wechat = undefined;
-      match.publisher.phone = undefined;
-      match.partner.wechat = undefined;
-      match.partner.phone = undefined;
+    const matchData = match.toJSON();
+
+    if (match.status !== 'matched' && match.status !== 'completed') {
+      if (matchData.publisher) {
+        matchData.publisher.wechat = undefined;
+        matchData.publisher.phone = undefined;
+      }
+      if (matchData.partner) {
+        matchData.partner.wechat = undefined;
+        matchData.partner.phone = undefined;
+      }
     }
 
     res.json({
       code: 200,
-      data: match
+      data: matchData
     });
   } catch (error) {
     console.error('获取撮合详情错误:', error);
@@ -275,9 +322,11 @@ exports.getMyMatches = async (req, res) => {
     const userId = req.user.id;
     const { page = 1, pageSize = 10 } = req.query;
 
+    const { Op } = require('sequelize');
+
     const { count, rows } = await Match.findAndCountAll({
       where: {
-        $or: [
+        [Op.or]: [
           { publisher_id: userId },
           { partner_id: userId }
         ]
@@ -288,7 +337,7 @@ exports.getMyMatches = async (req, res) => {
         { model: User, as: 'partner', attributes: ['id', 'nickname', 'avatar'] }
       ],
       order: [['created_at', 'DESC']],
-      offset: (page - 1) * pageSize,
+      offset: (parseInt(page) - 1) * parseInt(pageSize),
       limit: parseInt(pageSize)
     });
 
