@@ -1,0 +1,93 @@
+<view class="detail-container">
+  <view class="post-card card" wx:if="{{post}}">
+    <view class="post-header">
+      <image class="avatar" src="{{post.user.avatar || '/images/default-avatar.png'}}" mode="aspectFill"></image>
+      <view class="user-info">
+        <view class="nickname">{{post.user.nickname}}</view>
+        <view class="post-time">{{post.created_at}}</view>
+      </view>
+      <view class="tag tag-primary">{{post.category}}</view>
+    </view>
+
+    <view class="post-title">{{post.title}}</view>
+    <view class="post-content">{{post.content}}</view>
+
+    <view class="images-grid" wx:if="{{post.images && post.images.length > 0}}">
+      <image class="image-item" wx:for="{{post.images}}" wx:for-item="img" wx:key="*this" 
+             src="{{img}}" mode="aspectFill" bindtap="previewImage" data-src="{{img}}"></image>
+    </view>
+
+    <view class="post-info">
+      <view class="info-item" wx:if="{{post.location}}">
+        <text class="info-icon">📍</text>
+        <text>{{post.location}}</text>
+      </view>
+      <view class="info-item" wx:if="{{post.start_time}}">
+        <text class="info-icon">⏰</text>
+        <text>{{post.start_time}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-icon">👥</text>
+        <text>{{post.joined_count}}/{{post.people_count}}人</text>
+      </view>
+      <view class="info-item">
+        <text class="info-icon">👁️</text>
+        <text>{{post.view_count}}次浏览</text>
+      </view>
+    </view>
+
+    <view class="post-actions">
+      <view class="action-item {{post.is_favorite ? 'active' : ''}}" bindtap="toggleFavorite">
+        <text class="action-icon">{{post.is_favorite ? '❤️' : '🤍'}}</text>
+        <text class="action-text">收藏</text>
+      </view>
+      <view class="action-item" bindtap="sharePost">
+        <text class="action-icon">📤</text>
+        <text class="action-text">分享</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="status-banner card" wx:if="{{post && post.status === 'matched'}}">
+    <text class="banner-icon">✅</text>
+    <text class="banner-text">该活动已撮合成功</text>
+  </view>
+
+  <view class="reply-section card" wx:if="{{post}}">
+    <view class="section-title">
+      <text>回复 ({{post.replies.length}})</text>
+    </view>
+
+    <view class="reply-list" wx:if="{{post.replies.length > 0}}">
+      <view class="reply-item" wx:for="{{post.replies}}" wx:key="id">
+        <view class="reply-header">
+          <image class="avatar small" src="{{item.user.avatar || '/images/default-avatar.png'}}" mode="aspectFill"></image>
+          <view class="reply-user">
+            <text class="nickname">{{item.user.nickname}}</text>
+            <text class="reply-time">{{item.created_at}}</text>
+          </view>
+          <view class="reply-status" wx:if="{{item.is_accepted}}">已接受</view>
+        </view>
+        <view class="reply-content">{{item.content}}</view>
+        
+        <view class="reply-actions" wx:if="{{isOwner && !item.is_accepted && post.status !== 'matched'}}">
+          <button class="accept-btn" bindtap="acceptReply" data-id="{{item.id}}">接受赴约</button>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty-replies" wx:else>
+      <text class="empty-text">暂无回复，快来抢沙发吧~</text>
+    </view>
+  </view>
+
+  <view class="reply-input-bar" wx:if="{{post && post.status === 'active' && !isOwner}}">
+    <input class="reply-input" placeholder="说点什么..." value="{{replyContent}}" bindinput="onReplyInput" confirm-type="send" bindconfirm="submitReply" />
+    <button class="send-btn" bindtap="submitReply" disabled="{{!replyContent.trim()}}">发送</button>
+  </view>
+
+  <view class="owner-actions" wx:if="{{post && isOwner && post.status === 'active'}}">
+    <button class="action-btn edit-btn" bindtap="editPost">编辑帖子</button>
+    <button class="action-btn delete-btn" bindtap="deletePost">删除帖子</button>
+  </view>
+</view>

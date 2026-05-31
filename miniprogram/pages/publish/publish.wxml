@@ -1,0 +1,116 @@
+<view class="publish-container">
+  <view class="form-section card" wx:if="{{!isPreview}}">
+    <view class="form-item">
+      <view class="form-label">分类</view>
+      <picker mode="selector" range="{{categories}}" value="{{categoryIndex}}" bindchange="onCategoryChange">
+        <view class="picker-value">
+          {{categories[categoryIndex]}}
+          <text class="arrow">▼</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <view class="form-label">标题</view>
+      <input class="form-input" placeholder="请输入标题" value="{{title}}" bindinput="onTitleInput" maxlength="50" />
+    </view>
+
+    <view class="form-item">
+      <view class="form-label">内容</view>
+      <textarea class="form-textarea" placeholder="详细描述你的活动内容、时间等信息" 
+                value="{{content}}" bindinput="onContentInput" maxlength="500" auto-height></textarea>
+    </view>
+
+    <view class="form-item">
+      <view class="form-label">图片</view>
+      <view class="images-upload">
+        <view class="image-item" wx:for="{{images}}" wx:key="*this">
+          <image src="{{item}}" mode="aspectFill" class="uploaded-image"></image>
+          <view class="delete-btn" bindtap="deleteImage" data-index="{{index}}">×</view>
+        </view>
+        <view class="upload-btn" bindtap="chooseImage" wx:if="{{images.length < 9}}">
+          <text class="upload-icon">+</text>
+          <text class="upload-text">添加图片</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <view class="form-label">地点</view>
+      <view class="location-picker" bindtap="chooseLocation">
+        <text class="location-text {{location ? '' : 'placeholder'}}">{{location || '选择地点'}}</text>
+        <text class="location-icon">📍</text>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <view class="form-label">活动时间</view>
+      <picker mode="date" value="{{date}}" bindchange="onDateChange">
+        <picker mode="time" value="{{time}}" bindchange="onTimeChange">
+          <view class="picker-value">
+            {{date ? date + ' ' + time : '选择时间'}}
+            <text class="arrow">▼</text>
+          </view>
+        </picker>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <view class="form-label">人数</view>
+      <view class="people-picker">
+        <view class="people-btn" bindtap="changePeople" data-type="minus">-</view>
+        <view class="people-count">{{peopleCount}}</view>
+        <view class="people-btn" bindtap="changePeople" data-type="plus">+</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="preview-section card" wx:if="{{isPreview}}">
+    <view class="preview-header">
+      <text class="preview-title">预览</text>
+      <text class="edit-btn" bindtap="togglePreview">编辑</text>
+    </view>
+    
+    <view class="preview-content">
+      <view class="tag tag-primary">{{categories[categoryIndex]}}</view>
+      <view class="preview-post-title">{{title}}</view>
+      <view class="preview-post-content">{{content}}</view>
+      
+      <view class="images-grid" wx:if="{{images.length > 0}}">
+        <image class="image-item" wx:for="{{images}}" wx:key="*this" src="{{item}}" mode="aspectFill"></image>
+      </view>
+      
+      <view class="preview-info" wx:if="{{location}}">
+        <text class="info-icon">📍</text>
+        <text>{{location}}</text>
+      </view>
+      <view class="preview-info" wx:if="{{date}}">
+        <text class="info-icon">⏰</text>
+        <text>{{date}} {{time}}</text>
+      </view>
+      <view class="preview-info">
+        <text class="info-icon">👥</text>
+        <text>需{{peopleCount}}人</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="action-buttons">
+    <button class="action-btn draft-btn" bindtap="saveDraft">保存草稿</button>
+    <button class="action-btn preview-btn" bindtap="togglePreview" wx:if="{{!isPreview}}">预览</button>
+    <button class="action-btn submit-btn" bindtap="submitPost">
+      {{isPreview ? '发布(5元)' : '下一步'}}
+    </button>
+  </view>
+
+  <view class="drafts-section card" wx:if="{{!isPreview && drafts.length > 0}}">
+    <view class="drafts-header">
+      <text class="drafts-title">草稿箱</text>
+      <text class="clear-drafts" bindtap="clearDrafts">清空</text>
+    </view>
+    <view class="draft-item" wx:for="{{drafts}}" wx:key="id" bindtap="loadDraft" data-item="{{item}}">
+      <view class="draft-title">{{item.title || '无标题'}}</view>
+      <view class="draft-time">{{item.createTime}}</view>
+    </view>
+  </view>
+</view>

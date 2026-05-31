@@ -1,0 +1,22 @@
+<view class="drafts-container">
+  <view class="header-actions" wx:if="{{drafts.length > 0}}">
+    <text class="draft-count">共 {{drafts.length}} 篇草稿</text>
+    <text class="clear-btn" bindtap="clearDrafts">清空</text>
+  </view>
+
+  <view class="draft-list">
+    <view class="draft-item card" wx:for="{{drafts}}" wx:key="id">
+      <view class="draft-content" bindtap="editDraft" data-id="{{item.id}}">
+        <view class="draft-title">{{item.title || '无标题'}}</view>
+        <view class="draft-preview ellipsis-2">{{item.content || '暂无内容'}}</view>
+        <view class="draft-time">{{item.createTime}}</view>
+      </view>
+      <view class="delete-btn" bindtap="deleteDraft" data-id="{{item.id}}">删除</view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:if="{{drafts.length === 0}}">
+    <text class="empty-icon">📋</text>
+    <text class="empty-text">暂无草稿</text>
+  </view>
+</view>

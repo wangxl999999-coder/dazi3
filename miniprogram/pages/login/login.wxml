@@ -1,0 +1,19 @@
+<view class="login-container">
+  <view class="logo-section">
+    <view class="logo">
+      <text class="logo-icon">🎉</text>
+    </view>
+    <view class="app-name">同城搭子</view>
+    <view class="app-desc">找到志同道合的伙伴，一起玩耍</view>
+  </view>
+  
+  <view class="btn-section">
+    <button class="wx-login-btn" open-type="getUserInfo" bindgetuserinfo="handleLogin">
+      <text class="wx-icon">微信</text>
+      一键登录
+    </button>
+    <view class="login-tips">
+      登录即表示同意《用户协议》和《隐私政策》
+    </view>
+  </view>
+</view>

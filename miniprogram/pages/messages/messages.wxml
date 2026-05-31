@@ -1,0 +1,102 @@
+<view class="messages-container">
+  <view class="tabs">
+    <view class="tab-item {{currentTab === 0 ? 'active' : ''}}" bindtap="switchTab" data-index="0">
+      系统消息
+    </view>
+    <view class="tab-item {{currentTab === 1 ? 'active' : ''}}" bindtap="switchTab" data-index="1">
+      我的撮合
+    </view>
+  </view>
+
+  <view class="messages-list" wx:if="{{currentTab === 0}}">
+    <view class="message-item card" wx:for="{{messageList}}" wx:key="id" bindtap="viewMessage" data-item="{{item}}">
+      <view class="message-header">
+        <view class="message-type {{item.type}}">
+          <text wx:if="{{item.type === 'reply'}}">💬</text>
+          <text wx:if="{{item.type === 'match'}}">🤝</text>
+          <text wx:if="{{item.type === 'system'}}">🔔</text>
+          <text wx:if="{{item.type === 'missed'}}">⚠️</text>
+        </view>
+        <view class="message-info">
+          <view class="message-title">{{item.title}}</view>
+          <view class="message-time">{{item.created_at}}</view>
+        </view>
+        <view class="unread-dot" wx:if="{{!item.is_read}}"></view>
+      </view>
+      <view class="message-content">{{item.content}}</view>
+    </view>
+
+    <view class="empty-state" wx:if="{{!loading && messageList.length === 0}}">
+      <text class="empty-icon">📭</text>
+      <text class="empty-text">暂无消息</text>
+    </view>
+  </view>
+
+  <view class="matches-list" wx:if="{{currentTab === 1}}">
+    <view class="match-item card" wx:for="{{matchList}}" wx:key="id" bindtap="viewMatch" data-id="{{item.id}}">
+      <view class="match-header">
+        <view class="match-post-title">{{item.post.title}}</view>
+        <view class="match-status {{item.status}}">
+          <text wx:if="{{item.status === 'pending'}}">待支付</text>
+          <text wx:if="{{item.status === 'matched'}}">已撮合</text>
+          <text wx:if="{{item.status === 'completed'}}">已完成</text>
+          <text wx:if="{{item.status === 'missed'}}">已爽约</text>
+        </view>
+      </view>
+      
+      <view class="match-users">
+        <view class="user-item">
+          <image class="avatar" src="{{item.publisher.avatar || '/images/default-avatar.png'}}"></image>
+          <text class="user-name">{{item.publisher.nickname}}</text>
+          <text class="user-role" wx:if="{{item.publisher_id === currentUserId}}">(我)</text>
+        </view>
+        <view class="vs">VS</view>
+        <view class="user-item">
+          <image class="avatar" src="{{item.partner.avatar || '/images/default-avatar.png'}}"></image>
+          <text class="user-name">{{item.partner.nickname}}</text>
+          <text class="user-role" wx:if="{{item.partner_id === currentUserId}}">(我)</text>
+        </view>
+      </view>
+
+      <view class="match-info">
+        <view class="info-row" wx:if="{{item.meet_location}}">
+          <text class="info-icon">📍</text>
+          <text>{{item.meet_location}}</text>
+        </view>
+        <view class="info-row" wx:if="{{item.meet_time}}">
+          <text class="info-icon">⏰</text>
+          <text>{{item.meet_time}}</text>
+        </view>
+      </view>
+
+      <view class="match-actions" wx:if="{{item.status === 'matched' && item.publisher_id === currentUserId}}">
+        <button class="action-btn complete-btn" bindtap="completeMatch" data-id="{{item.id}}">
+          标记完成
+        </button>
+        <button class="action-btn missed-btn" bindtap="markMissed" data-id="{{item.id}}">
+          标记爽约
+        </button>
+      </view>
+
+      <view class="contact-info" wx:if="{{item.status === 'matched'}}">
+        <view class="contact-item">
+          <text class="contact-label">对方微信：</text>
+          <text class="contact-value" wx:if="{{isPublisher(item)}}">{{item.partner.wechat || '未设置'}}</text>
+          <text class="contact-value" wx:else>{{item.publisher.wechat || '未设置'}}</text>
+        </view>
+        <view class="contact-item">
+          <text class="contact-label">对方电话：</text>
+          <text class="contact-value" wx:if="{{isPublisher(item)}}">{{item.partner.phone || '未设置'}}</text>
+          <text class="contact-value" wx:else>{{item.publisher.phone || '未设置'}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:if="{{!loading && matchList.length === 0}}">
+      <text class="empty-icon">🤝</text>
+      <text class="empty-text">暂无撮合记录</text>
+    </view>
+  </view>
+
+  <view class="loading-more" wx:if="{{loading}}">加载中...</view>
+</view>
